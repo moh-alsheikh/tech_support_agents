@@ -1,0 +1,43 @@
+anthropic:
+  sonnet_model: claude-sonnet-4-6
+  haiku_model: claude-haiku-4-5-20251001
+  max_tokens_sonnet: 2048
+  max_tokens_haiku: 256
+  temperature_sonnet: 0.3
+  temperature_haiku: 0.0
+
+database:
+  host: localhost
+  port: 5432
+  dbname: support_agent
+  user: agent
+  password: agent_secret
+  pool_size: 5
+  max_overflow: 10
+
+ollama:
+  base_url: http://localhost:11434
+  embedding_model: nomic-embed-text
+  embedding_dimensions: 768
+
+routing:
+  reactive_confidence_threshold: 0.8
+  refund_escalation_threshold_usd: 80
+  max_conversation_turns: 10
+  sentiment_threshold_angry: 0.7
+
+evaluation:
+  minimum_score_to_send: 0.7
+  enable_human_review: true
+  enable_audit_logging: true
+
+memory:
+  short_term_context_window: 10
+  episodic_memory_top_k: 3
+  knowledge_base_top_k: 5
+  conversation_storage_ttl_days: 30
+
+logging:
+  level: INFO
+  format: json
+  file: logs/agent.log

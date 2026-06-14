@@ -1,0 +1,46 @@
+routing_rules:
+  - name: password_reset
+    keywords: ["password", "reset", "forgot", "forgot password"]
+    intent: password_reset
+    confidence: 0.95
+    response: "I've sent a password reset link to your registered email. Please check your inbox (and spam folder). If you don't receive it within 5 minutes, let me know and I'll resend it."
+    tools_required: []
+
+  - name: order_status_simple
+    keywords: ["where is my order", "track order", "tracking", "delivery status", "when will it arrive"]
+    intent: order_status_inquiry
+    confidence: 0.9
+    requires_order_id: true
+    tools_required: [get_order_details, get_shipping_status]
+    response_template: true
+
+  - name: faq_refund
+    keywords: ["refund policy", "how do I get a refund", "can I refund", "refund window"]
+    intent: faq_refund_policy
+    confidence: 0.85
+    response_template: true
+    tools_required: [search_knowledge_base]
+
+  - name: faq_shipping
+    keywords: ["shipping cost", "how long does shipping take", "shipping time", "free shipping"]
+    intent: faq_shipping_policy
+    confidence: 0.85
+    response_template: true
+    tools_required: [search_knowledge_base]
+
+  - name: account_help
+    keywords: ["update profile", "change email", "account settings", "my account"]
+    intent: account_management
+    confidence: 0.8
+    response: "Account management requires verification. Please log into your account directly and update your information there, or we can help via a secure verification process."
+    tools_required: []
+
+  - name: generic_support
+    keywords: ["help", "support", "issue", "problem"]
+    intent: generic_support
+    confidence: 0.3  # Low confidence - likely needs deliberative
+    delegate: true
+    tools_required: []
+
+# Low confidence rules delegate to deliberative agent
+# Reactive handles high-confidence cases only
